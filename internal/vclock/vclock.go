@@ -67,7 +67,7 @@ func (vc VClock) Descends(other VClock) bool {
 //
 //	app layer merges the values and writes back a unified version with combined context.
 
-// syntactic clock
+// Keeping the highest verison of each node, represents the recent update.
 func (vc VClock) Merge(other VClock) VClock {
 	reconciled := vc.Clone()
 

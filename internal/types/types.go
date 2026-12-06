@@ -1,10 +1,10 @@
 package types
 
-import "github.com/yadneshx17/grove-db.git/internal/vclock"
-
-type Value struct {
-	Data  string
-	Clock vclock.VClock
-}
+import "github.com/yadneshx17/grove-db/internal/vclock"
 
 type Key string
+
+type Version struct {
+	Value string
+	Clock vclock.VClock
+}
