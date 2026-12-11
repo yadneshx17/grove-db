@@ -4,6 +4,8 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"maps"
+	"slices"
 
 	"github.com/yadneshx17/grove-db/internal/ring"
 	"github.com/yadneshx17/grove-db/internal/storage"
@@ -50,10 +52,9 @@ func New(selfID string, r *ring.Ring, store *storage.Storage, peers map[string]P
 	if cfg.R > cfg.N || cfg.W > cfg.N {
 		return nil, errors.New("R and W must be <= N")
 	}
+
 	cp := make(map[string]Peer, len(peers))
-	for id, p := range peers {
-		cp[id] = p
-	}
+	maps.Copy(cp, peers)
 	return &Coordinator{
 		selfID: selfID,
 		ring:   r,
@@ -231,12 +232,7 @@ func (c *Coordinator) replicaGet(ctx context.Context, nodeID string, key types.K
 }
 
 func contains(ids []string, id string) bool {
-	for _, v := range ids {
-		if v == id {
-			return true
-		}
-	}
-	return false
+	return slices.Contains(ids, id)
 }
 
 // reconcile keeps only versions that are not dominated by another version.

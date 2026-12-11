@@ -107,7 +107,7 @@ func TestForwardingWhenNodeNotInPreferenceList(t *testing.T) {
 	// Find a key whose preference list does NOT include n1.
 	var key types.Key
 	found := false
-	for i := 0; i < 10000; i++ {
+	for i := range 10000 {
 		k := types.Key("k-" + itoa(i))
 		rg, _ := ring.New(ids, 3, 1)
 		pref, _ := rg.PreferenceList(k)
